@@ -1,0 +1,33 @@
+@model IEnumerable<CTPRegistroPlacas.Models.Insumo>
+@{
+    ViewData["Title"] = "Listado de Insumos";
+}
+<div class="container-fluid mt-3">
+    <h4 class="mb-3">🧪 Uso de Insumos</h4>
+
+    <table class="table table-hover table-bordered align-middle">
+        <thead class="table-success">
+            <tr>
+                <th>Fecha</th>
+                <th>Operador</th>
+                <th>Tipo</th>
+                <th>Descripción</th>
+                <th>Cantidad</th>
+                <th>Turno</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var i in Model)
+        {
+            <tr>
+                <td>@i.Fecha.ToString("dd/MM/yyyy")</td>
+                <td>@i.Operador</td>
+                <td>@i.Tipo</td>
+                <td>@i.Descripcion</td>
+                <td>@i.Cantidad</td>
+                <td>@i.Turno</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

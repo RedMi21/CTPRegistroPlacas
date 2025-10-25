@@ -1,0 +1,28 @@
+@{
+    ViewData["Title"] = "Importar Datos desde Excel";
+}
+
+<h3 class="mb-3">📥 Importar Placas desde Archivo Excel</h3>
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-success">@ViewBag.Mensaje</div>
+}
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+<form asp-action="Upload" enctype="multipart/form-data" method="post">
+    <div class="mb-3">
+        <label class="form-label">Selecciona el archivo Excel (.xlsx)</label>
+        <input type="file" name="excelFile" class="form-control" accept=".xlsx" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Importar Datos</button>
+</form>
+
+<hr />
+<p class="text-muted small">
+💡 Formato esperado:<br />
+Columna 1: N° Orden — Columna 2: Material — Columna 3: Curva — Columna 4: KBA — Columna 5: Colores — Columna 6: Cantidad
+</p>

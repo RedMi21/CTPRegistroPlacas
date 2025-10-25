@@ -1,0 +1,31 @@
+@model IEnumerable<CTPRegistroPlacas.Models.Stock>
+@{
+    ViewData["Title"] = "Stock de Materiales";
+}
+<div class="container-fluid mt-3">
+    <h4 class="mb-3">📦 Control de Stock</h4>
+
+    <table class="table table-hover table-bordered align-middle">
+        <thead class="table-warning">
+            <tr>
+                <th>Fecha</th>
+                <th>Operador</th>
+                <th>Material</th>
+                <th>Cantidad Actual</th>
+                <th>Stock Mínimo</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var s in Model)
+        {
+            <tr class="@(s.CantidadActual <= s.StockMinimo ? "table-danger" : "")">
+                <td>@s.Fecha.ToString("dd/MM/yyyy")</td>
+                <td>@s.Operador</td>
+                <td>@s.Material</td>
+                <td>@s.CantidadActual</td>
+                <td>@s.StockMinimo</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

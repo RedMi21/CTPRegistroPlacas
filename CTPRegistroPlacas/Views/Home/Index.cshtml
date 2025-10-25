@@ -1,0 +1,113 @@
+﻿@model IEnumerable<CTPRegistroPlacas.Models.Placa>
+@{
+    ViewBag.Title = "Dashboard";
+}
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <a class="card text-decoration-none" href="/Placas/List">
+      <div class="card-body bg-primary text-white">
+        <h6>Total placas</h6>
+        <h2 class="display-6">@ViewBag.TotalPlacas</h2>
+        <small class="text-muted text-white-50">Registradas en la base</small>
+      </div>
+    </a>
+  </div>
+
+  <div class="col-md-3">
+    <a class="card text-decoration-none" href="/Incidencias/List">
+      <div class="card-body bg-danger text-white">
+        <h6>Incidencias</h6>
+        <h2 class="display-6">@ViewBag.TotalIncidencias</h2>
+        <small class="text-muted text-white-50">Reportes del turno</small>
+      </div>
+    </a>
+  </div>
+
+  <div class="col-md-3">
+    <a class="card text-decoration-none" href="/Insumos/List">
+      <div class="card-body bg-success text-white">
+        <h6>Insumos usados</h6>
+        <h2 class="display-6">@ViewBag.TotalInsumos</h2>
+        <small class="text-muted text-white-50">Químico / Goma</small>
+      </div>
+    </a>
+  </div>
+
+  <div class="col-md-3">
+    <a class="card text-decoration-none" href="/Stock/List">
+      <div class="card-body bg-warning text-dark">
+        <h6>Stock placas</h6>
+        <h2 class="display-6">@ViewBag.StockAlert</h2>
+        <small class="text-muted">Alertas</small>
+      </div>
+    </a>
+  </div>
+</div>
+
+
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <h6 class="card-title">Placas recientes</h6>
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Orden</th><th>Material</th><th>Curva</th><th>KBA</th><th>Cant</th><th>Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @if (ViewBag.PlacasRecientes != null && ViewBag.PlacasRecientes.Count > 0)
+                    {
+                        foreach (var p in ViewBag.PlacasRecientes)
+                        {
+                            <tr>
+                                <td>@p.Orden</td>
+                                <td>@p.Cliente</td>
+                                <td>@p.Edicion</td>
+                                <td>@p.Motivo</td>
+                                <td>@p.TipoPlaca</td>
+                                <td>@p.Fecha.ToString("dd/MM/yyyy")</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center text-muted">No hay registros de placas recientes.</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <h6>Producción (últimos 7 días)</h6>
+                <canvas id="chartPlacas" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    // Demo Chart - placeholder data
+    const ctx = document.getElementById('chartPlacas').getContext('2d');
+    const chartPlacas = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],
+            datasets: [{
+                label: 'Placas quemadas',
+                data: [3, 5, 2, 8, 6, 4, 7]
+            }]
+        }
+    });
+</script>
+}

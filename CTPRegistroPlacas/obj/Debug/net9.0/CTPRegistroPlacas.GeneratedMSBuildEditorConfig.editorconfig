@@ -1,0 +1,113 @@
+is_global = true
+build_property.TargetFramework = net9.0
+build_property.TargetFramework = net9.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = CTPRegistroPlacas
+build_property.RootNamespace = CTPRegistroPlacas
+build_property.ProjectDir = C:\Users\javie\Downloads\CTPRegistroPlacas\CTPRegistroPlacas\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 9.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\javie\Downloads\CTPRegistroPlacas\CTPRegistroPlacas
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 9.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Densidad/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGVuc2lkYWRcTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Densidad/_CreateDensidadPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGVuc2lkYWRcX0NyZWF0ZURlbnNpZGFkUGFydGlhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Import/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW1wb3J0XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Incidencias/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW5jaWRlbmNpYXNcTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Incidencias/_CreateIncidenciaPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW5jaWRlbmNpYXNcX0NyZWF0ZUluY2lkZW5jaWFQYXJ0aWFsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Incidencias/_ListIncidenciasPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW5jaWRlbmNpYXNcX0xpc3RJbmNpZGVuY2lhc1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Insumos/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW5zdW1vc1xMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Insumos/_CreateInsumoPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW5zdW1vc1xfQ3JlYXRlSW5zdW1vUGFydGlhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Placas/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGxhY2FzXExpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Placas/_CreatePlacaPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGxhY2FzXF9DcmVhdGVQbGFjYVBhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Placas/_DeletePlacaPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGxhY2FzXF9EZWxldGVQbGFjYVBhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Placas/_EditPlacaPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGxhY2FzXF9FZGl0UGxhY2FQYXJ0aWFsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Stock/List.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3RvY2tcTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Stock/_CreateStockPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3RvY2tcX0NyZWF0ZVN0b2NrUGFydGlhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-thosdaqltg

@@ -1,0 +1,90 @@
+@model IEnumerable<CTPRegistroPlacas.Models.Placa>
+
+<div class="container mt-4">
+    <h3 class="mb-3">Listado de Placas Registradas</h3>
+
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Operador</th>
+                <th>Cliente</th>
+                <th>Maquina</th>
+                <th>Tipo Placa</th>
+                <th>Fecha</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.Id</td>
+                    <td>@p.Operador</td>
+                    <td>@p.Cliente</td>
+                    <td>@p.Motivo</td>
+                    <td>@p.TipoPlaca</td>
+                    <td>@p.Fecha.ToShortDateString()</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalEditPlaca" data-id="@p.Id">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalDeletePlaca" data-id="@p.Id">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Modales vacíos que se llenarán dinámicamente -->
+<div class="modal fade" id="modalEditPlaca" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-body text-center py-5 text-muted">
+        <div class="spinner-border text-primary" role="status"></div>
+        <div>Cargando...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalDeletePlaca" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-body text-center py-5 text-muted">
+        <div class="spinner-border text-danger" role="status"></div>
+        <div>Cargando...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+@section Scripts {
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    // Modal de editar
+    const editModal = document.getElementById('modalEditPlaca');
+    editModal.addEventListener('show.bs.modal', async function (event) {
+        const button = event.relatedTarget;
+        const id = button.getAttribute('data-id');
+        const response = await fetch(`/Placas/Edit/${id}`);
+        const html = await response.text();
+        editModal.querySelector('.modal-content').innerHTML = html;
+    });
+
+    // Modal de eliminar
+    const deleteModal = document.getElementById('modalDeletePlaca');
+    deleteModal.addEventListener('show.bs.modal', async function (event) {
+        const button = event.relatedTarget;
+        const id = button.getAttribute('data-id');
+        const response = await fetch(`/Placas/Delete/${id}`);
+        const html = await response.text();
+        deleteModal.querySelector('.modal-content').innerHTML = html;
+    });
+});
+</script>
+}

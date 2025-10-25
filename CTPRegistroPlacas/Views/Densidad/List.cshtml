@@ -1,0 +1,41 @@
+@model IEnumerable<CTPRegistroPlacas.Models.Densidad>
+@{
+    ViewData["Title"] = "Checklist de Densidad";
+}
+<div class="container-fluid mt-3">
+    <h4 class="mb-3">📊 Registros de Densidad</h4>
+
+    <table class="table table-hover table-bordered align-middle">
+        <thead class="table-info">
+            <tr>
+                <th>Fecha</th>
+                <th>Operador</th>
+                <th>Máquina</th>
+                <th>25 Izq</th>
+                <th>25 Der</th>
+                <th>50 Izq</th>
+                <th>50 Der</th>
+                <th>75 Izq</th>
+                <th>75 Der</th>
+                <th>Obs.</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var d in Model)
+        {
+            <tr>
+                <td>@d.Fecha.ToString("dd/MM/yyyy")</td>
+                <td>@d.Operador</td>
+                <td>@d.Maquina</td>
+                <td>@d.Punto25_Izq</td>
+                <td>@d.Punto25_Der</td>
+                <td>@d.Punto50_Izq</td>
+                <td>@d.Punto50_Der</td>
+                <td>@d.Punto75_Izq</td>
+                <td>@d.Punto75_Der</td>
+                <td>@d.Observaciones</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

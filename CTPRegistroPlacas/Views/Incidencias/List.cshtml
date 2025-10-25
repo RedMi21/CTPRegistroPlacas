@@ -1,0 +1,36 @@
+@model IEnumerable<CTPRegistroPlacas.Models.Incidencia>
+@{
+    ViewData["Title"] = "Listado de Incidencias";
+}
+<div class="container-fluid mt-3">
+    <h4 class="mb-3">⚠️ Incidencias Reportadas</h4>
+
+    <table class="table table-hover table-bordered align-middle">
+        <thead class="table-danger">
+            <tr>
+                <th>Fecha</th>
+                <th>Operador</th>
+                <th>Tipo</th>
+                <th>Descripción</th>
+                <th>Estado</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var i in Model)
+        {
+            <tr>
+                <td>@i.Fecha.ToString("dd/MM/yyyy")</td>
+                <td>@i.Operador</td>
+                <td>@i.Tipo</td>
+                <td>@i.Descripcion</td>
+                <td>@i.Estado</td>
+                <td class="text-center">
+                    <button class="btn btn-sm btn-outline-primary"><i class="fa fa-edit"></i></button>
+                    <button class="btn btn-sm btn-outline-danger"><i class="fa fa-trash"></i></button>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

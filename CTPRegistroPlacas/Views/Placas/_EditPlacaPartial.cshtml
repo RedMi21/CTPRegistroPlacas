@@ -1,0 +1,41 @@
+@model CTPRegistroPlacas.Models.Placa
+@{
+    var operadores = ViewData["OperadoresList"] as List<CTPRegistroPlacas.Models.Operador> ?? new();
+}
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title">Editar Registro</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="Id" />
+                <div class="mb-3">
+                    <label class="form-label">Operador</label>
+                    <select asp-for="Operador" class="form-select">
+                        @foreach (var op in operadores)
+                        {
+                            <option value="@op.Nombre" selected="@(Model.Operador == op.Nombre)">
+                                @op.Nombre
+                            </option>
+                        }
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Cliente</label>
+                    <input asp-for="Cliente" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Descripción</label>
+                    <textarea asp-for="Descripcion" class="form-control"></textarea>
+                </div>
+                <div class="text-end">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
