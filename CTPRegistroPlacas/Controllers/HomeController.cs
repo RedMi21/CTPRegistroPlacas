@@ -18,6 +18,12 @@ namespace CTPRegistroPlacas.Controllers
         {
             ViewData["OperadoresList"] = await _db.Operadores.Select(o => o.Nombre).ToListAsync();
             ViewBag.PlacasRecientes = await _db.Placas.OrderByDescending(p => p.Id).Take(10).ToListAsync();
+            
+            // Agregar estadísticas para el dashboard
+            ViewBag.TotalPlacas = await _db.Placas.CountAsync();
+            ViewBag.TotalIncidencias = await _db.Incidencias.CountAsync();
+            ViewBag.TotalInsumos = await _db.Insumos.CountAsync();
+            ViewBag.StockAlert = await _db.Stocks.CountAsync(s => s.CantidadActual <= s.StockMinimo);
 
             return View();
         }

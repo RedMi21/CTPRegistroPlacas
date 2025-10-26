@@ -12,13 +12,14 @@ namespace CTPRegistroPlacas.Controllers
         {
             _db = db;
         }
-
         public async Task<IActionResult> List()
         {
-            var placas = await _db.Placas.ToListAsync();
+            var placas = await _db.Placas
+                .OrderByDescending(p => p.Fecha)
+                .ThenByDescending(p => p.Id)
+                .ToListAsync();
             return View(placas);
         }
-        // GET: Editar Placa
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
@@ -27,27 +28,42 @@ namespace CTPRegistroPlacas.Controllers
                 return NotFound();
 
             ViewData["OperadoresList"] = await _db.Operadores.ToListAsync();
-            return PartialView("_EditPlacaPartial", placa); // ✅ debe ser PartialView
+            return PartialView("_EditPlacaPartial", placa);
         }
-        // POST: Editar Placa
         [HttpPost]
-        public async Task<IActionResult> Edit(int id, Placa placa)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Orden,Operador,Fecha,Edicion,Cliente,Descripcion,Motivo,Reproceso,Razon,Solicitante,TipoPlaca,Cantidad")] Placa placa)
         {
             if (id != placa.Id)
                 return NotFound();
 
-            if (!ModelState.IsValid)
-                return PartialView("_EditPlacaPartial", placa);
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    _db.Update(placa);
+                    await _db.SaveChangesAsync();
+                    return Json(new { success = true, message = "Registro actualizado correctamente" });
+                }
+                catch (DbUpdateConcurrencyException)
+                {
+                    if (!PlacaExists(placa.Id))
+                        return NotFound();
+                    else
+                        throw;
+                }
+            }
+            
+            ViewData["OperadoresList"] = await _db.Operadores.ToListAsync();
+            return PartialView("_EditPlacaPartial", placa);
+        }
 
-            _db.Update(placa);
-            await _db.SaveChangesAsync();
-
-            // ✅ Si se guarda correctamente, devolvemos un pequeño resultado para AJAX
-            return Json(new { success = true });
+        private bool PlacaExists(int id)
+        {
+            return _db.Placas.Any(e => e.Id == id);
         }
 
 
-        // GET: Confirmar Eliminación
         [HttpGet]
         public async Task<IActionResult> Delete(int id)
         {
@@ -55,11 +71,10 @@ namespace CTPRegistroPlacas.Controllers
             if (placa == null)
                 return NotFound();
 
-            return PartialView("_DeletePlacaPartial", placa); // ✅ igual aquí
+            return PartialView("_DeletePlacaPartial", placa);
         }
-
-        // POST: Eliminar Placa
-        [HttpPost]
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var placa = await _db.Placas.FindAsync(id);
@@ -69,18 +84,27 @@ namespace CTPRegistroPlacas.Controllers
             _db.Placas.Remove(placa);
             await _db.SaveChangesAsync();
 
-            return Json(new { success = true });
+            return Json(new { success = true, message = "Registro eliminado correctamente" });
+        }
+        [HttpGet]
+        public async Task<IActionResult> Create()
+        {
+            ViewData["OperadoresList"] = await _db.Operadores.ToListAsync();
+            return PartialView("_CreatePlacaPartial", new Placa());
         }
         [HttpPost]
-        public async Task<IActionResult> Create(Placa placa)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create([Bind("Orden,Operador,Fecha,Edicion,Cliente,Descripcion,Motivo,Reproceso,Razon,Solicitante,TipoPlaca,Cantidad")] Placa placa)
         {
-            if (!ModelState.IsValid)
-                return PartialView("_CreatePlacaPartial", placa);
-
-            _db.Placas.Add(placa);
-            await _db.SaveChangesAsync();
-
-            return Json(new { success = true });
+            if (ModelState.IsValid)
+            {
+                _db.Placas.Add(placa);
+                await _db.SaveChangesAsync();
+                return Json(new { success = true, message = "Placa registrada correctamente" });
+            }
+            
+            ViewData["OperadoresList"] = await _db.Operadores.ToListAsync();
+            return PartialView("_CreatePlacaPartial", placa);
         }
     }
 }

@@ -1,0 +1,70 @@
+@model CTPRegistroPlacas.Models.Insumo
+@{
+    var operadores = ViewData["OperadoresList"] as List<CTPRegistroPlacas.Models.Operador> ?? new();
+}
+
+<div class="modal-header bg-warning text-white">
+    <h5 class="modal-title"><i class="fa-solid fa-pen-to-square me-2"></i>Editar Insumo</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+
+<form id="formEditInsumo" asp-action="Edit" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    
+    <div class="modal-body">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Tipo" class="form-label"></label>
+                <select asp-for="Tipo" class="form-select" required>
+                    <option value="">Seleccione tipo</option>
+                    <option>REVELADOR KODAK (BIDON x 20 lts)</option>
+                    <option>GOMA KODAK (BIDON x 5 lts)</option>
+                    <option>GOMA AZURA (BIDON x 5 lts)</option>
+                    <option>GOMA AGFA (BIDON x 5 lts)</option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Turno" class="form-label"></label>
+                <select asp-for="Turno" class="form-select" required>
+                    <option value="">Seleccione turno</option>
+                    <option>Turno mañana</option>
+                    <option>Turno noche</option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Cantidad" class="form-label"></label>
+                <input asp-for="Cantidad" class="form-control" type="number" step="0.01" min="0.01" required />
+                <span asp-validation-for="Cantidad" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Operador" class="form-label"></label>
+                <select asp-for="Operador" class="form-select" required>
+                    <option value="">Seleccione operador</option>
+                    @foreach(var o in operadores)
+                    {
+                        <option value="@o.Nombre">@o.Nombre</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="Descripcion" class="form-label"></label>
+                <input asp-for="Descripcion" class="form-control" required />
+                <span asp-validation-for="Descripcion" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="fa-solid fa-times me-2"></i>Cancelar
+        </button>
+        <button type="submit" class="btn btn-warning">
+            <i class="fa-solid fa-floppy-disk me-2"></i>Guardar Cambios
+        </button>
+    </div>
+</form>

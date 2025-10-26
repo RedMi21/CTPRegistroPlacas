@@ -47,7 +47,6 @@
                 <a asp-controller="Import" asp-action="Index" class="list-group-item list-group-item-action p-3">
                     <i class="fa-solid fa-file-import me-2"></i> Importar Excel
                 </a>
-
             </div>
         </div>
         <!-- /#sidebar-wrapper -->
@@ -76,16 +75,17 @@
     </div>
 
     <!-- Modal: Create Placa -->
-    <div class="modal fade" id="modalCreatePlaca" tabindex="-1" aria-labelledby="modalCreatePlacaLabel" aria-hidden="true">
+    <div class="modal fade" id="modalCreatePlaca" tabindex="-1" aria-hidden="true">
       <div class="modal-dialog modal-lg">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title" id="modalCreatePlacaLabel">Registrar Placa</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            <h5 class="modal-title">Registrar Placa</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
           </div>
-          <div class="modal-body">
-            <div id="createPlacaPartialContainer">
-                @await Html.PartialAsync("~/Views/Placas/_CreatePlacaPartial.cshtml", new CTPRegistroPlacas.Models.Placa { Operador = "Renzo" })
+          <div class="modal-body" id="createPlacaBody">
+            <div class="text-center py-5">
+              <div class="spinner-border text-primary" role="status"></div>
+              <div class="mt-2">Cargando formulario...</div>
             </div>
           </div>
         </div>
@@ -94,68 +94,175 @@
     
     <!-- Modal Incidencia -->
     <div class="modal fade" id="modalCreateIncidencia" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
+      <div class="modal-dialog modal-lg">
         <div class="modal-content">
-        <div class="modal-header">
+          <div class="modal-header">
             <h5 class="modal-title">Reportar Incidencia</h5>
             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body" id="createIncidenciaBody">
+            <div class="text-center py-5">
+              <div class="spinner-border text-danger" role="status"></div>
+              <div class="mt-2">Cargando formulario...</div>
+            </div>
+          </div>
         </div>
-        <div class="modal-body">
-            @await Html.PartialAsync("~/Views/Incidencias/_CreateIncidenciaPartial.cshtml", new CTPRegistroPlacas.Models.Incidencia { Operador = "Renzo" })
-        </div>
-        </div>
-    </div>
+      </div>
     </div>
 
     <!-- Modal Densidad -->
     <div class="modal fade" id="modalCreateDensidad" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
+      <div class="modal-dialog modal-lg">
         <div class="modal-content">
-        <div class="modal-header">
+          <div class="modal-header">
             <h5 class="modal-title">Registrar Checklist de Densidad</h5>
             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body" id="createDensidadBody">
+            <div class="text-center py-5">
+              <div class="spinner-border text-info" role="status"></div>
+              <div class="mt-2">Cargando formulario...</div>
+            </div>
+          </div>
         </div>
-        <div class="modal-body">
-            @await Html.PartialAsync("~/Views/Densidad/_CreateDensidadPartial.cshtml", new CTPRegistroPlacas.Models.Densidad { Operador = "Renzo" })
-        </div>
-        </div>
-    </div>
+      </div>
     </div>
 
     <!-- Modal Insumo -->
     <div class="modal fade" id="modalCreateInsumo" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
+      <div class="modal-dialog modal-lg">
         <div class="modal-content">
-        <div class="modal-header">
+          <div class="modal-header">
             <h5 class="modal-title">Registrar Insumo</h5>
             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body" id="createInsumoBody">
+            <div class="text-center py-5">
+              <div class="spinner-border text-success" role="status"></div>
+              <div class="mt-2">Cargando formulario...</div>
+            </div>
+          </div>
         </div>
-        <div class="modal-body">
-            @await Html.PartialAsync("~/Views/Insumos/_CreateInsumoPartial.cshtml", new CTPRegistroPlacas.Models.Insumo { Operador = "Renzo" })
-        </div>
-        </div>
-    </div>
+      </div>
     </div>
 
     <!-- Modal Stock -->
     <div class="modal fade" id="modalCreateStock" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
+      <div class="modal-dialog modal-lg">
         <div class="modal-content">
-        <div class="modal-header">
+          <div class="modal-header">
             <h5 class="modal-title">Agregar / Actualizar Stock</h5>
             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body" id="createStockBody">
+            <div class="text-center py-5">
+              <div class="spinner-border text-warning" role="status"></div>
+              <div class="mt-2">Cargando formulario...</div>
+            </div>
+          </div>
         </div>
-        <div class="modal-body">
-            @await Html.PartialAsync("~/Views/Stock/_CreateStockPartial.cshtml", new CTPRegistroPlacas.Models.Stock())
-        </div>
-        </div>
+      </div>
     </div>
-    </div>
-
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="~/js/site.js"></script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Función genérica para manejar modales
+        function setupModal(modalId, endpoint, bodyId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            
+            modal.addEventListener('show.bs.modal', async function() {
+                try {
+                    const response = await fetch(endpoint);
+                    const html = await response.text();
+                    document.getElementById(bodyId).innerHTML = html;
+                    
+                    // Agregar evento a formularios dinámicamente cargados
+                    const form = document.getElementById(bodyId).querySelector('form');
+                    if (form) {
+                        form.addEventListener('submit', handleFormSubmit);
+                    }
+                } catch (error) {
+                    console.error('Error al cargar el formulario:', error);
+                    document.getElementById(bodyId).innerHTML = 
+                        '<div class="alert alert-danger">Error al cargar el formulario</div>';
+                }
+            });
+
+            modal.addEventListener('hidden.bs.modal', function() {
+                document.getElementById(bodyId).innerHTML = 
+                    '<div class="text-center py-5"><div class="spinner-border" role="status"></div><div class="mt-2">Cargando formulario...</div></div>';
+            });
+        }
+
+        // Configurar todos los modales
+        setupModal('modalCreatePlaca', '/Placas/Create', 'createPlacaBody');
+        setupModal('modalCreateIncidencia', '/Incidencias/Create', 'createIncidenciaBody');
+        setupModal('modalCreateDensidad', '/Densidad/Create', 'createDensidadBody');
+        setupModal('modalCreateInsumo', '/Insumos/Create', 'createInsumoBody');
+        setupModal('modalCreateStock', '/Stock/Create', 'createStockBody');
+
+        // Manejar envío de formularios
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const formData = new FormData(form);
+            const submitButton = form.querySelector('button[type="submit"]');
+            const originalText = submitButton.innerHTML;
+            
+            // Deshabilitar botón y mostrar loading
+            submitButton.disabled = true;
+            submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i>Guardando...';
+            
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Mostrar mensaje de éxito
+                    alert('✅ ' + result.message);
+                    
+                    // Cerrar el modal
+                    const modal = bootstrap.Modal.getInstance(form.closest('.modal'));
+                    modal.hide();
+                    
+                    // Recargar solo si estamos en una página de listado
+                    if (window.location.pathname.includes('/List')) {
+                        setTimeout(() => {
+                            location.reload();
+                        }, 1000);
+                    }
+                } else {
+                    alert('❌ Error: ' + result.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('❌ Error de conexión');
+            } finally {
+                // Restaurar botón
+                submitButton.disabled = false;
+                submitButton.innerHTML = originalText;
+            }
+        }
+
+        // Sidebar toggle
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        if (sidebarToggle) {
+            sidebarToggle.addEventListener('click', function() {
+                document.getElementById('sidebar-wrapper').classList.toggle('collapsed');
+            });
+        }
+    });
+    </script>
 
     @RenderSection("Scripts", required: false)
 </body>

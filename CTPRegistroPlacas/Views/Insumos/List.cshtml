@@ -3,31 +3,240 @@
     ViewData["Title"] = "Listado de Insumos";
 }
 <div class="container-fluid mt-3">
-    <h4 class="mb-3">🧪 Uso de Insumos</h4>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4><i class="fa-solid fa-vials me-2"></i>Uso de Insumos</h4>
+        <a href="~/Home/Index" class="btn btn-outline-primary">
+            <i class="fa-solid fa-arrow-left me-2"></i>Volver al Dashboard
+        </a>
+    </div>
 
-    <table class="table table-hover table-bordered align-middle">
-        <thead class="table-success">
-            <tr>
-                <th>Fecha</th>
-                <th>Operador</th>
-                <th>Tipo</th>
-                <th>Descripción</th>
-                <th>Cantidad</th>
-                <th>Turno</th>
-            </tr>
-        </thead>
-        <tbody>
-        @foreach (var i in Model)
-        {
-            <tr>
-                <td>@i.Fecha.ToString("dd/MM/yyyy")</td>
-                <td>@i.Operador</td>
-                <td>@i.Tipo</td>
-                <td>@i.Descripcion</td>
-                <td>@i.Cantidad</td>
-                <td>@i.Turno</td>
-            </tr>
-        }
-        </tbody>
-    </table>
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            <i class="fa-solid fa-info-circle me-2"></i>No hay insumos registrados.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered align-middle">
+                <thead class="table-success">
+                    <tr>
+                        <th>ID</th>
+                        <th>Fecha</th>
+                        <th>Operador</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                        <th>Cantidad</th>
+                        <th>Turno</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var i in Model)
+                {
+                    <tr>
+                        <td>@i.Id</td>
+                        <td>@i.Fecha.ToString("dd/MM/yyyy")</td>
+                        <td>@i.Operador</td>
+                        <td>@i.Tipo</td>
+                        <td>@i.Descripcion</td>
+                        <td>@i.Cantidad</td>
+                        <td>@i.Turno</td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-outline-warning me-1" 
+                                    data-bs-toggle="modal" 
+                                    data-bs-target="#modalEditInsumo" 
+                                    data-id="@i.Id"
+                                    title="Editar">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" 
+                                    data-bs-toggle="modal" 
+                                    data-bs-target="#modalDeleteInsumo" 
+                                    data-id="@i.Id"
+                                    title="Eliminar">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
 </div>
+
+<!-- Modal Editar -->
+<div class="modal fade" id="modalEditInsumo" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-body text-center py-5 text-muted">
+                <div class="spinner-border text-warning" role="status"></div>
+                <div class="mt-2">Cargando formulario de edición...</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Eliminar -->
+<div class="modal fade" id="modalDeleteInsumo" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body text-center py-5 text-muted">
+                <div class="spinner-border text-danger" role="status"></div>
+                <div class="mt-2">Cargando confirmación...</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // Modal de editar insumo
+    const editModal = document.getElementById('modalEditInsumo');
+    editModal.addEventListener('show.bs.modal', async function (event) {
+        const button = event.relatedTarget;
+        const id = button.getAttribute('data-id');
+        
+        try {
+            const response = await fetch(`/Insumos/Edit/${id}`);
+            if (response.ok) {
+                const html = await response.text();
+                editModal.querySelector('.modal-content').innerHTML = html;
+                
+                // Agregar evento al formulario de edición
+                const editForm = document.getElementById('formEditInsumo');
+                if (editForm) {
+                    editForm.addEventListener('submit', handleEditSubmit);
+                }
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            editModal.querySelector('.modal-content').innerHTML = 
+                '<div class="modal-header bg-danger text-white"><h5 class="modal-title">Error</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="alert alert-danger">Error al cargar el formulario de edición.</div></div>';
+        }
+    });
+
+    // Modal de eliminar insumo
+    const deleteModal = document.getElementById('modalDeleteInsumo');
+    deleteModal.addEventListener('show.bs.modal', async function (event) {
+        const button = event.relatedTarget;
+        const id = button.getAttribute('data-id');
+        
+        try {
+            const response = await fetch(`/Insumos/Delete/${id}`);
+            if (response.ok) {
+                const html = await response.text();
+                deleteModal.querySelector('.modal-content').innerHTML = html;
+                
+                // Agregar evento al formulario de eliminación
+                const deleteForm = document.getElementById('formDeleteInsumo');
+                if (deleteForm) {
+                    deleteForm.addEventListener('submit', handleDeleteSubmit);
+                }
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            deleteModal.querySelector('.modal-content').innerHTML = 
+                '<div class="modal-header bg-danger text-white"><h5 class="modal-title">Error</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="alert alert-danger">Error al cargar la confirmación.</div></div>';
+        }
+    });
+
+    // Manejar envío de edición
+    async function handleEditSubmit(e) {
+        e.preventDefault();
+        
+        const form = e.target;
+        const formData = new FormData(form);
+        const submitButton = form.querySelector('button[type="submit"]');
+        const originalText = submitButton.innerHTML;
+        
+        // Deshabilitar botón
+        submitButton.disabled = true;
+        submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i>Guardando...';
+        
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: formData
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                // Mostrar mensaje de éxito
+                alert('✅ ' + result.message);
+                
+                // Cerrar modal y recargar página
+                const modal = bootstrap.Modal.getInstance(document.getElementById('modalEditInsumo'));
+                modal.hide();
+                
+                // Recargar después de un breve delay
+                setTimeout(() => {
+                    location.reload();
+                }, 1000);
+            } else {
+                alert('❌ Error al guardar los cambios');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('❌ Error de conexión');
+        } finally {
+            // Restaurar botón
+            submitButton.disabled = false;
+            submitButton.innerHTML = originalText;
+        }
+    }
+
+    // Manejar envío de eliminación
+    async function handleDeleteSubmit(e) {
+        e.preventDefault();
+        
+        const form = e.target;
+        const id = form.querySelector('input[name="id"]')?.value;
+        const submitButton = form.querySelector('button[type="submit"]');
+        const originalText = submitButton.innerHTML;
+        
+        // Deshabilitar botón
+        submitButton.disabled = true;
+        submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i>Eliminando...';
+        
+        try {
+            const response = await fetch(`/Insumos/Delete/${id}`, {
+                method: 'POST',
+                headers: {
+                    'RequestVerificationToken': form.querySelector('input[name="__RequestVerificationToken"]').value
+                }
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                // Mostrar mensaje de éxito
+                alert('✅ ' + result.message);
+                
+                // Cerrar modal y recargar página
+                const modal = bootstrap.Modal.getInstance(document.getElementById('modalDeleteInsumo'));
+                modal.hide();
+                
+                // Recargar después de un breve delay
+                setTimeout(() => {
+                    location.reload();
+                }, 1000);
+            } else {
+                alert('❌ Error al eliminar el registro');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('❌ Error de conexión');
+        } finally {
+            // Restaurar botón
+            submitButton.disabled = false;
+            submitButton.innerHTML = originalText;
+        }
+    }
+});
+</script>
+}

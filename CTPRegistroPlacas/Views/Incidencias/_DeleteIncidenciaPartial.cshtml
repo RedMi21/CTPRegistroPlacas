@@ -1,0 +1,66 @@
+@model CTPRegistroPlacas.Models.Incidencia
+
+<div class="modal-header bg-danger text-white">
+    <h5 class="modal-title"><i class="fa-solid fa-trash me-2"></i>Eliminar Incidencia</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+
+<form id="formDeleteIncidencia">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="id" value="@Model.Id" />
+    
+    <div class="modal-body text-center">
+        <div class="alert alert-warning">
+            <i class="fa-solid fa-exclamation-triangle fa-2x mb-3"></i>
+            <h5>¿Estás seguro de eliminar esta incidencia?</h5>
+        </div>
+        
+        <div class="card">
+            <div class="card-body text-start">
+                <p><strong>Fecha:</strong> @Model.Fecha.ToString("dd/MM/yyyy")</p>
+                <p><strong>Operador:</strong> @Model.Operador</p>
+                <p><strong>Tipo:</strong> @Model.Tipo</p>
+                <p><strong>Descripción:</strong> @Model.Descripcion</p>
+                <p><strong>Estado:</strong> @Model.Estado</p>
+            </div>
+        </div>
+        
+        <p class="text-danger mt-3">
+            <i class="fa-solid fa-triangle-exclamation me-2"></i>
+            Esta acción no se puede deshacer.
+        </p>
+    </div>
+    
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="fa-solid fa-times me-2"></i>Cancelar
+        </button>
+        <button type="submit" class="btn btn-danger">
+            <i class="fa-solid fa-trash me-2"></i>Eliminar
+        </button>
+    </div>
+</form>
+
+<script>
+document.getElementById('formDeleteIncidencia').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const id = '@Model.Id';
+    const response = await fetch(`/Incidencias/Delete/${id}`, { 
+        method: 'POST',
+        headers: {
+            'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+        }
+    });
+    
+    if (response.ok) {
+        const result = await response.json();
+        if (result.success) {
+            alert('✅ ' + result.message);
+            const modal = bootstrap.Modal.getInstance(document.getElementById('modalDeleteIncidencia'));
+            modal.hide();
+            setTimeout(() => location.reload(), 1000);
+        }
+    }
+});
+</script>

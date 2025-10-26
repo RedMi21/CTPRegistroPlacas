@@ -1,79 +1,131 @@
 @model IEnumerable<CTPRegistroPlacas.Models.Placa>
 
 <div class="container mt-4">
-    <h3 class="mb-3">Listado de Placas Registradas</h3>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3><i class="fa-solid fa-list me-2"></i>Listado de Placas Registradas</h3>
+        <a href="~/Home/Index" class="btn btn-outline-primary">
+            <i class="fa-solid fa-arrow-left me-2"></i>Volver al Dashboard
+        </a>
+    </div>
 
-    <table class="table table-striped align-middle">
-        <thead>
-            <tr>
-                <th>#</th>
-                <th>Operador</th>
-                <th>Cliente</th>
-                <th>Maquina</th>
-                <th>Tipo Placa</th>
-                <th>Fecha</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var p in Model)
-            {
-                <tr>
-                    <td>@p.Id</td>
-                    <td>@p.Operador</td>
-                    <td>@p.Cliente</td>
-                    <td>@p.Motivo</td>
-                    <td>@p.TipoPlaca</td>
-                    <td>@p.Fecha.ToShortDateString()</td>
-                    <td>
-                        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalEditPlaca" data-id="@p.Id">
-                            <i class="fa-solid fa-pen-to-square"></i>
-                        </button>
-                        <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalDeletePlaca" data-id="@p.Id">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            <i class="fa-solid fa-info-circle me-2"></i>No hay placas registradas aún.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Operador</th>
+                        <th>Cliente</th>
+                        <th>Orden</th>
+                        <th>Máquina</th>
+                        <th>Tipo Placa</th>
+                        <th>Fecha</th>
+                        <th>Cantidad</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model)
+                    {
+                        <tr>
+                            <td>@p.Id</td>
+                            <td>@p.Operador</td>
+                            <td>@p.Cliente</td>
+                            <td>@p.Orden</td>
+                            <td>
+                                <span class="badge bg-secondary">@p.Motivo</span>
+                            </td>
+                            <td>
+                                <span class="badge bg-info">@p.TipoPlaca</span>
+                            </td>
+                            <td>@p.Fecha.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                <span class="badge bg-primary">@p.Cantidad</span>
+                            </td>
+                            <td class="text-center">
+                                <button class="btn btn-sm btn-outline-warning me-1" 
+                                        data-bs-toggle="modal" 
+                                        data-bs-target="#modalEditPlaca" 
+                                        data-id="@p.Id"
+                                        title="Editar">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" 
+                                        data-bs-toggle="modal" 
+                                        data-bs-target="#modalDeletePlaca" 
+                                        data-id="@p.Id"
+                                        title="Eliminar">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
 </div>
 
-<!-- Modales vacíos que se llenarán dinámicamente -->
+<!-- Modal Editar -->
 <div class="modal fade" id="modalEditPlaca" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-lg">
-    <div class="modal-content">
-      <div class="modal-body text-center py-5 text-muted">
-        <div class="spinner-border text-primary" role="status"></div>
-        <div>Cargando...</div>
-      </div>
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-body text-center py-5 text-muted">
+                <div class="spinner-border text-primary" role="status"></div>
+                <div class="mt-2">Cargando formulario de edición...</div>
+            </div>
+        </div>
     </div>
-  </div>
 </div>
 
+<!-- Modal Eliminar -->
 <div class="modal fade" id="modalDeletePlaca" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-body text-center py-5 text-muted">
-        <div class="spinner-border text-danger" role="status"></div>
-        <div>Cargando...</div>
-      </div>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body text-center py-5 text-muted">
+                <div class="spinner-border text-danger" role="status"></div>
+                <div class="mt-2">Cargando confirmación...</div>
+            </div>
+        </div>
     </div>
-  </div>
 </div>
 
 @section Scripts {
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-
     // Modal de editar
     const editModal = document.getElementById('modalEditPlaca');
     editModal.addEventListener('show.bs.modal', async function (event) {
         const button = event.relatedTarget;
         const id = button.getAttribute('data-id');
-        const response = await fetch(`/Placas/Edit/${id}`);
-        const html = await response.text();
-        editModal.querySelector('.modal-content').innerHTML = html;
+        
+        try {
+            const response = await fetch(`/Placas/Edit/${id}`);
+            if (response.ok) {
+                const html = await response.text();
+                editModal.querySelector('.modal-content').innerHTML = html;
+                
+                // Agregar evento al formulario de edición
+                const editForm = document.getElementById('formEditPlaca');
+                if (editForm) {
+                    editForm.addEventListener('submit', handleEditSubmit);
+                }
+            } else {
+                editModal.querySelector('.modal-content').innerHTML = 
+                    '<div class="modal-header bg-danger text-white"><h5 class="modal-title">Error</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="alert alert-danger">Error al cargar el formulario de edición.</div></div>';
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            editModal.querySelector('.modal-content').innerHTML = 
+                '<div class="modal-header bg-danger text-white"><h5 class="modal-title">Error</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="alert alert-danger">Error de conexión.</div></div>';
+        }
     });
 
     // Modal de eliminar
@@ -81,10 +133,122 @@ document.addEventListener('DOMContentLoaded', function () {
     deleteModal.addEventListener('show.bs.modal', async function (event) {
         const button = event.relatedTarget;
         const id = button.getAttribute('data-id');
-        const response = await fetch(`/Placas/Delete/${id}`);
-        const html = await response.text();
-        deleteModal.querySelector('.modal-content').innerHTML = html;
+        
+        try {
+            const response = await fetch(`/Placas/Delete/${id}`);
+            if (response.ok) {
+                const html = await response.text();
+                deleteModal.querySelector('.modal-content').innerHTML = html;
+                
+                // Agregar evento al formulario de eliminación
+                const deleteForm = document.getElementById('formDeletePlaca');
+                if (deleteForm) {
+                    deleteForm.addEventListener('submit', handleDeleteSubmit);
+                }
+            } else {
+                deleteModal.querySelector('.modal-content').innerHTML = 
+                    '<div class="modal-header bg-danger text-white"><h5 class="modal-title">Error</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="alert alert-danger">Error al cargar la confirmación.</div></div>';
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            deleteModal.querySelector('.modal-content').innerHTML = 
+                '<div class="modal-header bg-danger text-white"><h5 class="modal-title">Error</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="alert alert-danger">Error de conexión.</div></div>';
+        }
     });
+
+    // Manejar envío de edición
+    async function handleEditSubmit(e) {
+        e.preventDefault();
+        
+        const form = e.target;
+        const formData = new FormData(form);
+        const submitButton = form.querySelector('button[type="submit"]');
+        const originalText = submitButton.innerHTML;
+        
+        // Deshabilitar botón
+        submitButton.disabled = true;
+        submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i>Guardando...';
+        
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: formData
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                // Mostrar mensaje de éxito
+                alert('✅ ' + result.message);
+                
+                // Cerrar modal y recargar página
+                const modal = bootstrap.Modal.getInstance(document.getElementById('modalEditPlaca'));
+                modal.hide();
+                
+                // Recargar después de un breve delay
+                setTimeout(() => {
+                    location.reload();
+                }, 1000);
+            } else {
+                alert('❌ Error al guardar los cambios');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('❌ Error de conexión');
+        } finally {
+            // Restaurar botón
+            submitButton.disabled = false;
+            submitButton.innerHTML = originalText;
+        }
+    }
+
+    // Manejar envío de eliminación
+    async function handleDeleteSubmit(e) {
+        e.preventDefault();
+        
+        const form = e.target;
+        const id = form.querySelector('input[name="id"]')?.value;
+        const submitButton = form.querySelector('button[type="submit"]');
+        const originalText = submitButton.innerHTML;
+        
+        // Deshabilitar botón
+        submitButton.disabled = true;
+        submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i>Eliminando...';
+        
+        try {
+            const response = await fetch(`/Placas/Delete/${id}`, {
+                method: 'POST',
+                headers: {
+                    'RequestVerificationToken': form.querySelector('input[name="__RequestVerificationToken"]').value
+                }
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                // Mostrar mensaje de éxito
+                alert('✅ ' + result.message);
+                
+                // Cerrar modal y recargar página
+                const modal = bootstrap.Modal.getInstance(document.getElementById('modalDeletePlaca'));
+                modal.hide();
+                
+                // Recargar después de un breve delay
+                setTimeout(() => {
+                    location.reload();
+                }, 1000);
+            } else {
+                alert('❌ Error al eliminar el registro');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('❌ Error de conexión');
+        } finally {
+            // Restaurar botón
+            submitButton.disabled = false;
+            submitButton.innerHTML = originalText;
+        }
+    }
 });
 </script>
 }

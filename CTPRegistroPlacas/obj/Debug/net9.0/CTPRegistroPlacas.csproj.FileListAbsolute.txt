@@ -198,3 +198,4 @@ C:\Users\javie\Downloads\CTPRegistroPlacas\CTPRegistroPlacas\bin\Debug\net9.0\Ex
 C:\Users\javie\Downloads\CTPRegistroPlacas\CTPRegistroPlacas\bin\Debug\net9.0\RBush.dll
 C:\Users\javie\Downloads\CTPRegistroPlacas\CTPRegistroPlacas\bin\Debug\net9.0\SixLabors.Fonts.dll
 C:\Users\javie\Downloads\CTPRegistroPlacas\CTPRegistroPlacas\bin\Debug\net9.0\System.IO.Packaging.dll
+C:\Users\javie\Downloads\CTPRegistroPlacas\CTPRegistroPlacas\obj\Debug\net9.0\CTPRegistroPlacas.sourcelink.json

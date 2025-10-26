@@ -15,6 +15,7 @@ namespace CTPRegistroPlacas.Controllers
             return View(list);
         }
 
+        [HttpGet]
         public async Task<IActionResult> Create()
         {
             ViewData["OperadoresList"] = await _db.Operadores.ToListAsync();
@@ -22,20 +23,88 @@ namespace CTPRegistroPlacas.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(Insumo model)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create([Bind("Tipo,Descripcion,Cantidad,Turno,Operador")] Insumo model)
         {
             if (ModelState.IsValid)
             {
                 _db.Insumos.Add(model);
-
-                // Update stock when insumo is a Entrada (si decides manejar entradas por Insumo)
-                var stock = _db.Stocks.FirstOrDefault(s => s.Material == model.Descripcion);
-                if (stock != null) stock.CantidadActual += model.Cantidad;
-
                 await _db.SaveChangesAsync();
-                return RedirectToAction("Index", "Home");
+                return Json(new { success = true, message = "Insumo registrado correctamente" });
             }
+            
+            ViewData["OperadoresList"] = await _db.Operadores.ToListAsync();
             return PartialView("_CreateInsumoPartial", model);
+        }
+
+        // EDITAR INSUMO
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id)
+        {
+            var insumo = await _db.Insumos.FindAsync(id);
+            if (insumo == null)
+                return NotFound();
+
+            ViewData["OperadoresList"] = await _db.Operadores.ToListAsync();
+            return PartialView("_EditInsumoPartial", insumo);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Tipo,Descripcion,Cantidad,Turno,Operador")] Insumo insumo)
+        {
+            if (id != insumo.Id)
+                return NotFound();
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    _db.Update(insumo);
+                    await _db.SaveChangesAsync();
+                    return Json(new { success = true, message = "Insumo actualizado correctamente" });
+                }
+                catch (DbUpdateConcurrencyException)
+                {
+                    if (!InsumoExists(insumo.Id))
+                        return NotFound();
+                    else
+                        throw;
+                }
+            }
+            
+            ViewData["OperadoresList"] = await _db.Operadores.ToListAsync();
+            return PartialView("_EditInsumoPartial", insumo);
+        }
+
+        private bool InsumoExists(int id)
+        {
+            return _db.Insumos.Any(e => e.Id == id);
+        }
+
+        // ELIMINAR INSUMO
+        [HttpGet]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var insumo = await _db.Insumos.FindAsync(id);
+            if (insumo == null)
+                return NotFound();
+
+            return PartialView("_DeleteInsumoPartial", insumo);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            var insumo = await _db.Insumos.FindAsync(id);
+            if (insumo == null)
+                return NotFound();
+
+            _db.Insumos.Remove(insumo);
+            await _db.SaveChangesAsync();
+
+            return Json(new { success = true, message = "Insumo eliminado correctamente" });
         }
     }
 }

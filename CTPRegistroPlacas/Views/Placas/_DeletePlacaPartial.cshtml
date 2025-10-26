@@ -1,33 +1,42 @@
 @model CTPRegistroPlacas.Models.Placa
 
+<div class="modal-header bg-danger text-white">
+    <h5 class="modal-title"><i class="fa-solid fa-trash me-2"></i>Eliminar Placa</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+
 <form id="formDeletePlaca">
-    <div class="modal-header bg-danger text-white">
-        <h5 class="modal-title">Eliminar Placa</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-    </div>
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="id" value="@Model.Id" />
+    
     <div class="modal-body text-center">
-        <p>¿Seguro que deseas eliminar la placa de la orden <strong>@Model.Orden</strong>?</p>
+        <div class="alert alert-warning">
+            <i class="fa-solid fa-exclamation-triangle fa-2x mb-3"></i>
+            <h5>¿Estás seguro de eliminar este registro?</h5>
+        </div>
+        
+        <div class="card">
+            <div class="card-body text-start">
+                <p><strong>Orden:</strong> @Model.Orden</p>
+                <p><strong>Cliente:</strong> @Model.Cliente</p>
+                <p><strong>Operador:</strong> @Model.Operador</p>
+                <p><strong>Fecha:</strong> @Model.Fecha.ToString("dd/MM/yyyy")</p>
+                <p><strong>Tipo:</strong> @Model.TipoPlaca</p>
+            </div>
+        </div>
+        
+        <p class="text-danger mt-3">
+            <i class="fa-solid fa-triangle-exclamation me-2"></i>
+            Esta acción no se puede deshacer.
+        </p>
     </div>
+    
     <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-        <button type="submit" class="btn btn-danger">Eliminar</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="fa-solid fa-times me-2"></i>Cancelar
+        </button>
+        <button type="submit" class="btn btn-danger">
+            <i class="fa-solid fa-trash me-2"></i>Eliminar
+        </button>
     </div>
 </form>
-
-<script>
-document.getElementById('formDeletePlaca').addEventListener('submit', async (e) => {
-    e.preventDefault();
-
-    const id = '@Model.Id';
-    const response = await fetch(`/Placas/DeleteConfirmed/${id}`, { method: 'POST' });
-
-    if (response.ok) {
-        const result = await response.json();
-        if (result.success) {
-            const modal = bootstrap.Modal.getInstance(document.getElementById('modalDeletePlaca'));
-            modal.hide();
-            location.reload();
-        }
-    }
-});
-</script>

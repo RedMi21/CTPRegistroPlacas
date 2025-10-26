@@ -56,8 +56,12 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW5jaWRlbmNpYXNcX0NyZWF0ZUluY2lkZW5jaWFQYXJ0aWFsLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Incidencias/_ListIncidenciasPartial.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW5jaWRlbmNpYXNcX0xpc3RJbmNpZGVuY2lhc1BhcnRpYWwuY3NodG1s
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Incidencias/_DeleteIncidenciaPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW5jaWRlbmNpYXNcX0RlbGV0ZUluY2lkZW5jaWFQYXJ0aWFsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Incidencias/_EditIncidenciaPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW5jaWRlbmNpYXNcX0VkaXRJbmNpZGVuY2lhUGFydGlhbC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Insumos/List.cshtml]
@@ -66,6 +70,14 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Insumos/_CreateInsumoPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW5zdW1vc1xfQ3JlYXRlSW5zdW1vUGFydGlhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Insumos/_DeleteInsumoPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW5zdW1vc1xfRGVsZXRlSW5zdW1vUGFydGlhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Insumos/_EditInsumoPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW5zdW1vc1xfRWRpdEluc3Vtb1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Placas/List.cshtml]
@@ -98,6 +110,14 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Stock/_CreateStockPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3RvY2tcX0NyZWF0ZVN0b2NrUGFydGlhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Stock/_DeleteStockPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3RvY2tcX0RlbGV0ZVN0b2NrUGFydGlhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/Stock/_EditStockPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3RvY2tcX0VkaXRTdG9ja1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/javie/Downloads/CTPRegistroPlacas/CTPRegistroPlacas/Views/_ViewImports.cshtml]
