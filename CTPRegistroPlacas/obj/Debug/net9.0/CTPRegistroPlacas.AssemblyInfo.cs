@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CTPRegistroPlacas")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+efd34d7a35e4390cfb2d057c80e0b4e0ece5db09")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a639c8263aa66ea7386c2475d8c1ab539b5195bc")]
 [assembly: System.Reflection.AssemblyProductAttribute("CTPRegistroPlacas")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CTPRegistroPlacas")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

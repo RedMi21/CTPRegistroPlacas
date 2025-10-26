@@ -1,9 +1,11 @@
 using CTPRegistroPlacas.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace CTPRegistroPlacas.Controllers
 {
+    [Authorize(Roles = "Gerente,Supervisor,Operador")]
     public class PlacasController : Controller
     {
         private readonly AppDbContext _db;
@@ -53,7 +55,7 @@ namespace CTPRegistroPlacas.Controllers
                         throw;
                 }
             }
-            
+
             ViewData["OperadoresList"] = await _db.Operadores.ToListAsync();
             return PartialView("_EditPlacaPartial", placa);
         }
@@ -102,7 +104,7 @@ namespace CTPRegistroPlacas.Controllers
                 await _db.SaveChangesAsync();
                 return Json(new { success = true, message = "Placa registrada correctamente" });
             }
-            
+
             ViewData["OperadoresList"] = await _db.Operadores.ToListAsync();
             return PartialView("_CreatePlacaPartial", placa);
         }

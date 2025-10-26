@@ -1,9 +1,11 @@
 using Microsoft.AspNetCore.Mvc;
 using CTPRegistroPlacas.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace CTPRegistroPlacas.Controllers
 {
+    [Authorize(Roles = "Gerente,Supervisor,Operador")]
     public class DensidadController : Controller
     {
         private readonly AppDbContext _db;

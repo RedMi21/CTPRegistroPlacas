@@ -1,10 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using CTPRegistroPlacas.Models;
 using System.Linq;
 using Microsoft.EntityFrameworkCore;
 
 namespace CTPRegistroPlacas.Controllers
 {
+    [Authorize(Roles = "Gerente,Supervisor,Operador")]
     public class HomeController : Controller
     {
         private readonly AppDbContext _db;

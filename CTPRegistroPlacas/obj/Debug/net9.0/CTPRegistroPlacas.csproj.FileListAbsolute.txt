@@ -199,3 +199,8 @@ C:\Users\javie\Downloads\CTPRegistroPlacas\CTPRegistroPlacas\bin\Debug\net9.0\RB
 C:\Users\javie\Downloads\CTPRegistroPlacas\CTPRegistroPlacas\bin\Debug\net9.0\SixLabors.Fonts.dll
 C:\Users\javie\Downloads\CTPRegistroPlacas\CTPRegistroPlacas\bin\Debug\net9.0\System.IO.Packaging.dll
 C:\Users\javie\Downloads\CTPRegistroPlacas\CTPRegistroPlacas\obj\Debug\net9.0\CTPRegistroPlacas.sourcelink.json
+C:\Users\javie\Downloads\CTPRegistroPlacas\CTPRegistroPlacas\bin\Debug\net9.0\Microsoft.AspNetCore.Cryptography.Internal.dll
+C:\Users\javie\Downloads\CTPRegistroPlacas\CTPRegistroPlacas\bin\Debug\net9.0\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
+C:\Users\javie\Downloads\CTPRegistroPlacas\CTPRegistroPlacas\bin\Debug\net9.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+C:\Users\javie\Downloads\CTPRegistroPlacas\CTPRegistroPlacas\bin\Debug\net9.0\Microsoft.Extensions.Identity.Core.dll
+C:\Users\javie\Downloads\CTPRegistroPlacas\CTPRegistroPlacas\bin\Debug\net9.0\Microsoft.Extensions.Identity.Stores.dll

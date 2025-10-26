@@ -1,9 +1,11 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using CTPRegistroPlacas.Models;
 using ClosedXML.Excel;
 
 namespace CTPRegistroPlacas.Controllers
 {
+    [Authorize(Roles = "Gerente,Supervisor,Operador")]
     public class ReportesController : Controller
     {
         private readonly AppDbContext _db;
